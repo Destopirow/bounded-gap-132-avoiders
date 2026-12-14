@@ -18,6 +18,10 @@ sha256sum -c SHA256SUMS
 
 The proof replaces the V block's `(m−1)(m+2)/2` states with an `m−1` state first-return matrix. It proves a uniform Catalan-weight separation for every `m ≥ 50`. For `2 ≤ m ≤ 49`, two independent checkers use distinct rational separators and positive integer vectors; the second uses the original triangular split recursion. The finite certificates supplement the analytic proof, not an inference from numerical extrapolation.
 
+## Asymptotic supplements
+
+The lead of V is **asymptotic to (1 + 5√2/4) log(m)/m²**; see the [proof (PDF)](gap.pdf) and [source](gap.tex). Relative to the ProveIt scalar upper bound, the separate asymptotic constants for U and V are 4 and 3 − 5√2/4 on the same scale. For fixed m, write a_n ~ κ_m α_m^n as n tends to infinity. Then κ_m log m tends to 16/(4+5√2) as m tends to infinity. This is an iterated limit, not a uniform assertion when m depends on n. See [the two consequences](consequences.pdf), [source](consequences.tex), and [the diagnostic notes](SUPPLEMENTS.md). Optional floating-point diagnostics are not part of the proofs.
+
 ## Related work and status
 
 - T. Mayama and D. Akita, [Finite-state enumeration of adjacency-constrained 132-avoiding permutations](https://arxiv.org/abs/2605.23519), Problem P3.

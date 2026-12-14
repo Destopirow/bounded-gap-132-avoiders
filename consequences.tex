@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,66,84}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two consequences of the component losses},pdfauthor={AI-assisted research note}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}BOUNDED-GAP 132-AVOIDERS}\fancyhead[R]{\small\color{ink}FURTHER CONSEQUENCES}\fancyfoot[C]{\thepage}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Two consequences of the component losses}\\[7pt]
+{\small Companion note to \emph{The asymptotic lead of the $V$ component}}\\
+{\small AI-assisted research note \quad$\cdot$\quad 14 December 2026 \quad$\cdot$\quad Preprint}
+\end{center}
+Use the notation, estimates and normalizations of the component-gap
+supplement. The main ordering theorem and that supplement do not require
+either of the conclusions here.
+
+\section{Distance to the scalar upper bound}
+Let $s_m$ be the positive solution of $S_m(s_m)=1$. Then
+\[
+ \frac1{s_m}-\lambda_U\sim 4\,\frac{\log m}{m^2},
+ \qquad
+ \frac1{s_m}-\lambda_V\sim
+ \left(3-\frac{5\sqrt2}4\right)\frac{\log m}{m^2}.
+\]
+Indeed $1/s_m$ is exactly the scalar bound $\beta_m$ of the
+\href{https://github.com/VladimirReshetnikov/ProveIt/blob/main/SetTheory/Cardinals/docs/reports/enumerative-combinatorics/adjacency-bounded-132-avoiders/README.md}{ProveIt report},
+Part II, Theorems 10.1 and 10.2, which establish strictness and an
+$O((\log m)^2/m^2)$ upper estimate. The scalar calculation of Section 3
+of our supplement applies unchanged to $s_m$ since $S_m(s_m)=1$.
+The mean value theorem gives
+\[
+ \frac1{s_m}-\frac1{r_C}
+ =\frac{S_m(r_C)-1}{s_m r_C S_m'(\xi_C)}
+ \sim 2H_C\frac{\log m}{m^2},\qquad C\in\{U,V\},
+\]
+with $\xi_C$ between the two radii. Here $H_U=2$ and
+$H_V=3/2-5\sqrt2/8$. This identifies the separate gaps rather than
+only their difference.
+
+\section{The coefficient of the dominant pole}
+For each fixed $m$, let $\kappa_m=\lim_{n\to\infty}a_n^{(m)}/\alpha_m^n$.
+We claim that
+\[
+ \lim_{m\to\infty}\kappa_m\log m=\frac{16}{4+5\sqrt2}.
+\]
+This is an iterated limit, not a uniform assertion for growing $m$ and $n$.
+
+Fix $m\ge5$, put $x=r_V$, and for a function $F(z)$ with at most a
+simple pole at $x$ write $[F]_*=\lim_{z\to x}(1-z/x)F(z)$.
+Use $F_{p,q}(z)$ for the nonempty generating functions in
+\href{https://arxiv.org/html/2605.23519v1}{Mayama--Akita}, equation (6).
+For the boundary vector $G_a=F_{a-1,m-1}$, $1\le a\le m-1$, we have
+\[
+ G(z)=b(z)+R(z)G(z),\qquad
+ b_a(z)=\sum_{h=1}^m w_h(z)\Pr(D_h\le a).
+\]
+Indeed, instead of returning via an append, a split prefix can terminate
+at a singleton of weight $z$; the empty prefix can always terminate.
+Let $\ell^\top R(x)=\ell^\top$, $\ell>0$, $\ell^\top\one=1$. With $g$
+normalized as in the supplement, the simple eigenvalue formula yields
+\[
+ [G]_* = q g,\qquad
+ q=\frac{\ell^\top b(x)}{x\ell^\top R'(x)g}.
+\]
+This follows also by multiplying the equation for $G$ by $\ell^\top$,
+expanding $R(z)$ at $x$, and taking the limit.
+
+For each fixed $j\ge1$, $\ell_j\to0$. In fact, the unrestricted column
+sums against $\ell$ give
+$\ell_j\le x\ell_{j+1}+w_{m-j}S_j$, with $\ell_m=0$.
+Iterating any fixed number $K$ of times and then taking $\limsup$
+gives at most $4^{-K}$.
+Since $T_a\le4Q_a$ with $Q_a\to0$, it follows that
+$\ell^\top T\to0$, and hence $\ell^\top b(x)=S_m-\ell^\top T\to1$.
+Moreover, removing the first restriction and replacing $g$ by ones gives
+\[
+ 0\le xS_m'(x)-x(R'(x)g)_a
+ \le x+m\left(S_m-1+T_a\right).
+\]
+Here the factor $m$ bounds the exponent of each nonempty-prefix term;
+the empty-prefix term loses at most $x$. Averaging against $\ell$ now
+shows $x\ell^\top R'(x)g\sim m/2$, hence $q\sim2/m$.
+
+It remains to compute the amplification through the subdominant
+component. Extend $g$ by $g_0=0$, and put
+$Z=(I-U(x))^{-1}(g_0,\ldots,g_{m-1})^\top$. The inverse exists and is
+nonnegative since $x<r_U$. Applying the original recurrence to
+$F_{p,\infty}$ for $0\le p\le m-1$ gives $[F_{p,\infty}]_*=qxZ_p$.
+For $J=F_{\infty,m-1}$ the empty prefix returns to $J$ and the other
+prefixes have no first restriction. Thus
+$(1-x)[J]_* =q\sum_{h=2}^m w_h\mathbb E[g_{m-K_h}]=q(1-x)$.
+Finally, the unrestricted row and the $p=m-1$ row of $U$ agree on all
+split terms. Their append terms give
+\begin{equation}\label{pref}
+ \kappa_m=qx\left(Z_{m-1}+1-g_{m-1}\right).
+\end{equation}
+
+Set $\varepsilon=1/Z_{m-1}$, $y=\varepsilon Z$. The vector $g$ is
+nondecreasing in its index by induction in the return equation; so is
+$Z=UZ+g$ by the nested first restrictions in $U$. Thus $0\le y_a\le1$.
+The last row and the differences from it give
+\[
+ \sum_{a=0}^{m-1} w_{m-a}(1-y_a)
+ = S_m-1+\varepsilon g_{m-1},\qquad
+ 0\le1-y_a\le T_a+\varepsilon(1-g_a).
+\]
+Since $\varepsilon\le1/g_{m-1}=1+o(1)$ and $1-g_a\le12Q_a$, the
+summable bound of the supplement gives a left side $O(w_m)$.
+Hence $\varepsilon=O(w_m)$. For each fixed $a$, subtracting the
+$a$th row from the last now gives $1-y_a=T_a+o(1)$: the error is
+at most the displayed total loss plus $\varepsilon$.
+Dividing by $w_m$ and applying dominated convergence yields
+$\varepsilon\sim(H_U-H_V)w_m$.
+Inserting $q\sim2/m$, $x\to1/4$, $w_m\sim(\log m)/(4m)$ into
+\eqref{pref} proves the claim. \hfill$\square$
+\end{document}
