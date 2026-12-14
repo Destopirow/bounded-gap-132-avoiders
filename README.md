@@ -26,6 +26,7 @@ The lead of V is **asymptotic to (1 + 5√2/4) log(m)/m²**; see the [proof (PDF
 
 - T. Mayama and D. Akita, [Finite-state enumeration of adjacency-constrained 132-avoiding permutations](https://arxiv.org/abs/2605.23519), Problem P3.
 - N. Nadler, [On 132-Avoiding Permutations with an Adjacency Constraint](https://arxiv.org/abs/2604.22135).
+- A. C. Li, [Strict Growth and Descent Thresholds for Bounded-Gap 132-Avoiders](https://github.com/crabsatellite/bounded-gap-growth) ([paper](https://doi.org/10.5281/zenodo.22648521)), proves Nadler's separate strict-growth conjecture and gives weighted results. Its scope explicitly excludes the same-m component comparison at t=1.
 - The [ProveIt report on adjacency-bounded 132-avoiders](https://github.com/VladimirReshetnikov/ProveIt/blob/main/SetTheory/Cardinals/docs/reports/enumerative-combinatorics/adjacency-bounded-132-avoiders/README.md) independently certified the comparison through `m=20` and stated a one-sided asymptotic bound, but did not claim the all-`m` comparison. Previously established strict growth in `m` and the centering of the overall rate are not claimed here.
 
 AI-assisted preprint. Proof exploration used GPT-6.3 Astra; the separate certificate check was implemented and replayed independently. Not peer reviewed. Published with the GitHub account owner's authorization.
