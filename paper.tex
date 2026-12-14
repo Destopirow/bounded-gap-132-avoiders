@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,66,84}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A single change of dominant component for bounded-gap 132-avoiders},pdfauthor={AI-assisted research note}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}BOUNDED-GAP 132-AVOIDERS}\fancyhead[R]{\small\color{ink}MAYAMA--AKITA P3}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\spr}{\operatorname{spr}}
+\newcommand{\U}{U}
+\newcommand{\V}{V}
+\newcommand{\MA}{Mayama--Akita}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}A single change of dominant component\\[4pt] for bounded-gap 132-avoiders}\\[10pt]
+{\small AI-assisted research note \quad$\cdot$\quad 14 December 2026 \quad$\cdot$\quad Preprint}
+\end{center}
+\begin{abstract}
+We answer Problem P3 of Mayama and Akita. For permutations avoiding
+132 with adjacent differences at most $m$, the leading component switches
+from $U$ to $V$ at $m=5$ and never switches back. In particular the dominant
+pole is simple for every fixed $m$. Our proof compresses $V$ to a first-return
+matrix, then separates the two critical radii by a truncated Catalan sum.
+The uniform proof applies from $m=50$ onward; exact integer inequalities
+handle the remaining cases.
+\end{abstract}
+
+\section{Question and result}
+Let $a_n^{(m)}$ count permutations $\pi$ of $[n]$ with no $i<j<k$ satisfying
+$\pi_i<\pi_k<\pi_j$ and with $|\pi_{i+1}-\pi_i|\le m$ for all $i<n$.
+Write $A^{(m)}(x)=\sum_{n\ge0}a_n^{(m)}x^n$.
+Nadler \cite{N} initiated the problem. Mayama and Akita \cite{MA}
+proved rationality and identified two competing components, $U_m,V_m$,
+of the recurrence. For a matrix $M(x)$ of one such component, let $r_M$
+be the unique positive solution of $\spr M(r_M)=1$, and put
+$\lambda_M=1/r_M$. We suppress dependence on $m$ when fixed.
+
+\begin{theorem}\label{main}
+With the component labels of \cite[Proposition 2.7]{MA},
+\[
+  \lambda_U>\lambda_V\quad(2\le m\le4),\qquad
+  \lambda_V>\lambda_U\quad(m\ge5).
+\]
+For every $m\ge1$ the rational function $A^{(m)}$ has exactly one
+dominant pole and it is simple. In particular $a_n^{(m)}\sim
+\kappa_m\alpha_m^n$ for some $\kappa_m>0$, where
+$\alpha_1=1$ and $\alpha_m=\max(\lambda_U,\lambda_V)$ for $m\ge2$.
+\end{theorem}
+
+Strict growth of $\alpha_m$ with $m$ \cite{Li} does not decide which
+component wins at any given $m$. The ProveIt report \cite{PR} certifies
+the ordering through $20$ and gives a one-sided asymptotic bound on the
+lead of $V$, while explicitly leaving the all-$m$ comparison open.
+
+\section{A first-return matrix}
+Write $C_j=\binom{2j}{j}/(j+1)$ and let $\Av_j$ be the set of unrestricted
+132-avoiders of length $j$. Splitting at the maximum shows that
+$|\Av_j|=C_j$: every element to its left exceeds every element to its right.
+For $p\ge0$ put
+\[
+ c_{1,p}=1,\qquad c_{h,p}=\#\{\sigma\in\Av_{h-1}:h-\sigma_1\le p\}\quad(h\ge2).
+\]
+Also write $w_h(x)=C_{h-1}x^h$ and $S_j(x)=\sum_{h=1}^j w_h(x)$.
+For fixed $x$, we often omit its argument.
+
+We follow rows to columns in the equation of \cite[(13)]{MA}. The
+$U$-matrix, indexed by $0\le p\le m-1$, acts by
+\begin{equation}\label{u}
+ (Uf)_p=\sum_{h=1}^m c_{h,p}x^h f_{m-h}.
+\end{equation}
+The $V$-states are $(p,q)$ with $0\le q<p\le m-1$, together with the
+boundary states $(p,m-1)$ for $0\le p\le m-2$. The row $(p,q)$ has
+splits to $(m-k,q-k)$ of weight $c_{k,p}x^k$ for $1\le k\le q$,
+and for $p\ge1$ an append to $(p-1,m-1)$ of weight $x$.
+
+\begin{lemma}\label{return}
+Number the boundary states by $a=p+1\in[1,m-1]$, and set $g_0=0$.
+The matrix of first returns to the boundary acts by
+\begin{equation}\label{r}
+ (Rg)_a=xg_{a-1}+
+ \sum_{h=2}^m x^h
+ \sum_{\substack{\sigma\in\Av_{h-1}\\ h-\sigma_1\le a}}
+       g_{m-\sigma_{h-1}} .
+\end{equation}
+Moreover $\det(I-V)=\det(I-R)$ and $r_V=r_R$.
+\end{lemma}
+
+\begin{proof}
+Every first return consists of splits of total length $b\le m-1$
+followed by a single append. For $b=0$ this gives $xg_{a-1}$.
+Otherwise write $b=k_1+\cdots+k_s$. Each split describes a block ending
+in its largest value, with the blocks using consecutive value intervals
+in decreasing order. After the first split all first-entry restrictions
+within later blocks are automatic: $k_{i-1}+k_i\le m-1$. Repeatedly
+cutting just after the maximum gives exactly the inverse construction
+from $\sigma\in\Av_b$. The first restriction is $b-\sigma_1\le p$;
+the final block has length $k_s=\sigma_b$, so that the append returns
+to index $m-k_s$. With $h=b+1$ this is \eqref{r}.
+
+The interior block is nilpotent since splits decrease $q$ and appends
+go directly to the boundary. Its $I$-minus determinant is one. The
+Schur complement gives $I-R$, proving the determinant identity.
+For $x>0$, $R$ is irreducible: one can go from every index to $m-1$
+using $h=2$, and go down by one via the empty prefix. For $m=2$ it is
+simply $[x^2]$. The Perron radii of both matrices are strictly increasing
+from zero, since all their nonzero entries have positive powers and
+nonnegative coefficients. The first positive root of either determinant
+is thus the corresponding critical radius, proving equality.
+\end{proof}
+
+For application and computation we need two counting facts. Among
+$\sigma\in\Av_b$ ending at $k$, the $b-k$ entries greater than $k$
+precede all the $k-1$ smaller entries: the opposite would force a 132.
+Conversely any two avoiding parts of those sizes work. Thus the count
+is $C_{k-1}C_{b-k}$, and with first restriction $b-\sigma_1\le p$ it is
+\begin{equation}\label{joint}
+ \begin{cases}
+ c_{k,p},&b=k,\\
+ C_{k-1}c_{b-k+1,p+1},&b>k.
+ \end{cases}
+\end{equation}
+
+For $\sigma$ uniform in $\Av_n$ ($n\ge1$), put $D=n+1-\sigma_1$.
+The Catalan triangle \cite[Remark 2.3]{MA} gives
+\[
+ p_{n,d}=\Pr(D=d)=\frac{d}{n C_n}\binom{2n-d-1}{n-1},
+ \qquad 1\le d\le n.
+\]
+For completeness, let $B(z)=\sum_{k\ge1}C_{k-1}z^k=z/(1-B(z))$.
+The series counting first defect $d$ is $B(z)^d$: in the maximum
+decomposition the left side has defect $d-1$ (empty side has defect
+zero) and the right side is arbitrary. Coefficient extraction by
+Lagrange inversion gives the formula. For $1\le d<n$,
+\[
+ \frac{p_{n,d+1}}{p_{n,d}}=\frac{(d+1)(n-d)}{d(2n-d-1)}
+ \le \frac{d+1}{2d}.
+\]
+Consequently $p_{n,d}/(d2^{-d-1})$ is nonincreasing, extended by
+zero for $d>n$. Both distributions have mass one, so the difference
+of their probabilities changes sign at most once, from positive to
+negative. In particular
+\begin{equation}\label{tail}
+ \Pr(D>a)\le Q_a:=\sum_{d>a}\frac{d}{2^{d+1}}
+                      =\frac{a+2}{2^{a+1}}.
+\end{equation}
+
+\section{Separation for all $m\ge50$}
+Fix $m\ge50$ and let $x$ be the unique positive solution of
+$S_{m-1}(x)=1$. Then
+\begin{equation}\label{x}
+ \frac14<x<t:=\frac7{25},\qquad
+ w_m(x)\le\frac{4t-1}{1-(4t)^{-49}}<\frac18 .
+\end{equation}
+Indeed $S_\infty(1/4)=1/2$, $S_{49}(t)>1$, and
+$1=S_{m-1}\ge w_m\sum_{i=1}^{m-1}(4t)^{-i}$ by consecutive Catalan ratios.
+
+\subsection*{The $U$ radius is larger than $x$}
+Suppose $r=r_U\le x$. Normalize the positive solution $Uf=f$ at $r$
+by $f_{m-1}=1$. From \eqref{u} its entries are nondecreasing in $p$,
+$f_0=r$, and
+$f_1\le r+r S_{m-1}(r)\le2r$ since $c_{h,1}=C_{h-2}$ for $h\ge2$.
+The last row then gives
+\[
+ S_m(r)-1=\sum_{h=1}^m w_h(r)(1-f_{m-h})
+ \ge w_m(r)\left(1-r+\frac{1-2r}{4r}\right)>w_m(r),
+\]
+where the final inequality holds at $t$ and hence at all $0<r\le t$.
+This contradicts $S_{m-1}(r)\le1$.
+
+\subsection*{The $V$ radius is smaller than $x$}
+All weights in this step are evaluated at $x$. Define
+\[
+ B_0=1,\qquad B_a=tB_{a-1}+\frac{13}{16}Q_a,\qquad
+ g_a=1-B_a\quad(0\le a\le m-1).
+\]
+As $B_1<1$ and $Q_a$ decreases, $0<g_a<1$ for $a\ge1$.
+Removing the first restriction from \eqref{r} contributes, in
+addition to the empty-prefix term, exactly
+\[
+ S_m-x-L,\qquad
+ L=\sum_{a=1}^{m-1} w_{m-a}S_a B_a.
+\]
+Indeed the total unrestricted weight with last value $k$ is
+$\sum_{b=k}^{m-1} C_{k-1}C_{b-k}x^{b+1}=w_k S_{m-k}$.
+The weight excluded by the first restriction in row $a$ is at most
+$(S_m-w_1-w_2)Q_a\le(13/16)Q_a$, by \eqref{tail} and \eqref{x};
+$h=2$ never violates the restriction. Thus
+\[
+ (Rg)_a\ge S_m-L-xB_{a-1}-\tfrac{13}{16}Q_a
+ \ge g_a+w_m-L.
+\]
+We show $L<w_m$. For $j\ge2$,
+$4C_{j-2}/C_{j-1}=2j/(2j-3)\le(j/(j-1))^2$.
+Since $S_a(x)\le(4x)^a S_a(1/4)$, telescoping yields
+\[
+ \frac{w_{m-a}S_a}{w_m}
+ \le\left(\frac{m}{m-a}\right)^2 S_a(1/4).
+\]
+For $a\le49$ the factor in parentheses is at most $50/(50-a)$;
+for $a\ge50$ it is at most $a+1$. Also $B_a\le(a+2)2^{-a}$
+by induction since $2t+13/32<1$. Consequently
+\begin{equation}\label{sum}
+ \frac L{w_m}\le
+ \sum_{a=1}^{49}\left(\frac{50}{50-a}\right)^2 S_a(1/4)B_a+
+ \sum_{a=50}^\infty\frac{(a+1)^2(a+2)}{2^{a+1}}<\frac{19}{20}.
+\end{equation}
+The finite sum is below $0.940642$ by rational arithmetic; the tail
+is below $2\cdot10^{-10}$ by bounding successive ratios by
+$(52/51)^3/2<11/20$. The supplied script verifies the inequalities.
+We have $Rg>g$ entrywise, hence $\spr R(x)>1$ and
+$r_V<x<r_U$ as required.
+
+\section{Finite certificates and the pole}
+For $2\le m\le49$, the accompanying \texttt{verify.py} supplies a
+rational $x$ and positive integer vectors separating the Perron roots.
+For $2\le m\le7$ the respective choices are
+\[
+ \tfrac34,\quad\tfrac{113}{200},\quad\tfrac{477}{1000},\quad
+ \tfrac{429}{1000},\quad\tfrac{399}{1000},\quad\tfrac{189}{500}.
+\]
+For $8\le m\le49$ use the solution of $S_{m-1}(x)=1$ rounded down to
+a multiple of $10^{-6}$. Given $M=U$ or $R$ and $x=u/v$ in lowest
+terms, construct the integer matrix $H=v^m M(x)$ by \eqref{u},
+\eqref{r} and \eqref{joint}. Starting with $z=10^{12}\one$,
+form $y=Hz$. If the desired strict inequality holds in every entry,
+stop. Otherwise replace $z_i$ by $\lfloor10^{12}y_i/\max_j y_j\rfloor$
+and repeat. The exact checks return:
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{sign of every entry of }y-v^m z}
+ &\multicolumn{2}{c}{\text{maximum tests needed}}\\
+ m&U&R&U&R\\\hline
+ 2\text{--}4&+&-&4&6\\
+ 5\text{--}49&-&+&5&5
+\end{array}
+\]
+These are certificates, not eigenvalue approximations: multiplying
+the strict vector inequalities by a positive left Perron vector
+places the spectral radius on the asserted side of one. Together with
+Section 3 this proves the ordering in Theorem~\ref{main}.
+
+For $m\ge2$ exactly one component wins. The singleton component has
+radius one, strictly larger than $r_U$ \cite[Lemma 4.3]{MA}. At the
+winning radius $\rho$, the winning block $W(\rho)$ has a simple
+Perron eigenvalue $1$ with positive left and right vectors $u,v$.
+Its derivative is $u^\top W'(\rho)v/(u^\top v)>0$. Hence
+$\det(I-W(x))$ has a simple zero at $\rho$. All other factors are
+nonzero there, so the output has at most a simple pole.
+By \cite[Lemma 4.10 and Theorem 4.12]{MA} this pole exists and is
+the only one on its circle. Partial fractions give the stated
+asymptotic, with positive coefficient because the counts are positive.
+For $m=1$ the only possibilities at $n\ge2$ are the two monotone
+permutations, giving a simple pole at one directly.
+
+\paragraph{A degree bound.}
+The unreduced system determinant has degree exactly
+$1+m(m+1)/2+m(m-1)=(3m^2-m+2)/2$ for $m\ge2$.
+In $U$ each column is homogeneous of degree $h=1,\ldots,m$.
+Taking successive row differences of the coefficient matrix gives
+a triangular matrix after ordering columns by $h$, with diagonal
+entries one. In $R$ each entry has degree at most $m$.
+The coefficient of $x^m$ comes from $b=m-1$ in \eqref{joint}.
+For $k<b$, taking successive row differences gives columns supported
+on $0\le p\le b-k-1$, with nonzero last entry $C_{k-1}$.
+The $k=b$ column ends at $p=b-1$ with last entry one
+(the case $b=1$ is immediate). These columns too are nonsingular.
+Together with the singleton factor $1-x$ and Lemma~\ref{return}
+this proves the degree claim. It bounds the eventual recurrence order;
+it does not rule out cancellations in the reduced scalar function.
+
+\begin{thebibliography}{9}\small
+\bibitem{N} N. Nadler, \emph{On 132-Avoiding Permutations with an
+Adjacency Constraint}, \href{https://arxiv.org/abs/2604.22135}{arXiv:2604.22135} (2026).
+\bibitem{MA} T. Mayama and D. Akita, \emph{Finite-state enumeration
+of adjacency-constrained 132-avoiding permutations},
+\href{https://arxiv.org/html/2605.23519v1}{arXiv:2605.23519v1} (2026),
+especially \S5, P3.
+\bibitem{Li} A. C. Li, \emph{Strict Growth and Descent Thresholds for
+Bounded-Gap 132-Avoiders}, \href{https://doi.org/10.5281/zenodo.22648521}{Zenodo 22648521} (2026).
+\bibitem{PR} V. Reshetnikov, ProveIt collection, \emph{Strict growth
+and the Catalan limit for adjacency-bounded 132-avoiding permutations},
+\href{https://github.com/VladimirReshetnikov/ProveIt/blob/main/SetTheory/Cardinals/docs/reports/enumerative-combinatorics/adjacency-bounded-132-avoiders/README.md}{report and scope notes}, Parts I--II (2026), accessed 14 December 2026.
+\end{thebibliography}
+\end{document}

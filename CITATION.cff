@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this repository or a specific commit when using the proof or certificates."
+title: "A single change of dominant component for bounded-gap 132-avoiders"
+authors:
+  - name: "Bounded-Gap 132-Avoiders Research Project"
+date-released: 2026-12-14
+repository-code: "https://github.com/Destopirow/bounded-gap-132-avoiders"
+abstract: "We resolve Problem P3 of Mayama and Akita (arXiv:2605.23519). The leading component for adjacency-constrained 132-avoiding permutations changes exactly at m=5; the dominant generating-function pole is always simple."
+keywords:
+  - "132-avoiding permutations"
+  - "Mayama–Akita Problem P3"
+  - "adjacency constraint"
+  - "Catalan numbers"
+  - "spectral radius"
